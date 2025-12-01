@@ -1,0 +1,125 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /finance-saas
+
+spring:
+  application:
+    name: financial-saas-system
+  profiles:
+    active: dev
+  
+  # 数据源配置(主数据库)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/finance_master?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+  # Cloud配置(暂时禁用,本地开发不需要Nacos)
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+        server-addr: localhost:8848
+      config:
+        enabled: false
+        server-addr: localhost:8848
+        file-extension: yaml
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# RocketMQ配置(暂时配置,实际需要启动RocketMQ)
+rocketmq:
+  name-server: localhost:9876
+  producer:
+    group: financial-saas-producer
+    send-message-timeout: 3000
+    retry-times-when-send-failed: 2
+
+# Redisson配置
+spring:
+  redisson:
+    config: |
+      singleServerConfig:
+        address: "redis://localhost:6379"
+        database: 0
+        connectionMinimumIdleSize: 5
+        connectionPoolSize: 10
+        idleConnectionTimeout: 10000
+        timeout: 3000
+
+# XXL-Job配置(暂时禁用)
+xxl:
+  job:
+    enabled: false
+    admin:
+      addresses: http://localhost:8080/xxl-job-admin
+    executor:
+      appname: financial-saas-executor
+      port: 9999
+
+# Actuator监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.finance.saas: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+
+# SpringDoc API文档配置
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  info:
+    title: 财务SaaS系统API文档
+    description: 基于DDD架构的企业级财务共享中心解决方案
+    version: 1.0.0

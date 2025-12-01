@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.finance.saas</groupId>
+        <artifactId>voucher-center</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>voucher-application</artifactId>
+    <name>Voucher Application - 凭证应用层</name>
+    <description>凭证管理应用层，流程编排、事务控制、领域事件发布</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.finance.saas</groupId>
+            <artifactId>voucher-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.finance.saas</groupId>
+            <artifactId>voucher-domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>
